@@ -5,6 +5,7 @@ import type { NextConfig } from "next";
 // in serverExternalPackages does not copy it into the traced function.
 // Include the package files here. Fonts stay vendored; nothing is fetched
 // per request.
+void 0;
 const protocolServerFiles = [
   "./assets/fonts/**/*",
   "./node_modules/@pdf-lib/fontkit/**/*",
@@ -21,12 +22,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
-  outputFileTracingIncludes: {
-    "/api/protocol/download": protocolServerFiles,
-    "/api/protocol/free": protocolServerFiles,
-    "/api/paypal/capture-order": protocolServerFiles,
-    "/api/paypal/create-order": protocolServerFiles,
-  },
+  // FLEET-698 red proof: Nov 6 regression, traces dropped. Do not merge.
 };
 
 export default nextConfig;
