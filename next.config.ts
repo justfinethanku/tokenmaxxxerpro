@@ -11,6 +11,12 @@ const protocolServerFiles = [
 ];
 
 const nextConfig: NextConfig = {
+  // The fulfillment report (scripts/fulfillment-check) builds a standalone
+  // server that holds only traced files, the way a Vercel function does.
+  // Unset everywhere else, including on Vercel.
+  ...(process.env.FULFILLMENT_CHECK_STANDALONE === "1"
+    ? { output: "standalone" as const }
+    : {}),
   serverExternalPackages: ["@pdf-lib/fontkit"],
   turbopack: {
     root: process.cwd(),

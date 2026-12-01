@@ -78,6 +78,12 @@ npx tsc --noEmit
 npm run build
 ```
 
+Then run the fulfillment report, which builds a standalone server, checks each PDF route's function trace and walks the free and paid journeys over HTTP against a PayPal stand-in. It runs on every pull request as `Fulfillment (report only)`, never blocks a merge, and is described in [scripts/fulfillment-check/README.md](scripts/fulfillment-check/README.md):
+
+```bash
+bash scripts/fulfillment-check/run.sh
+```
+
 `npm test` runs the Node test runner with at most two test files concurrently. Tests use synthetic credentials and mocked PayPal requests; they do not charge an account. Run lint separately because a successful build does not establish that lint passed. The first development start or build generates the ignored Next.js TypeScript support files. The build fetches Google Fonts used by `app/layout.tsx`, so it needs network access to those font services.
 
 After a successful build, start the production server with a local signing key:
