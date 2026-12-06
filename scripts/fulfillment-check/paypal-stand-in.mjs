@@ -1,14 +1,4 @@
-// Stand-in PayPal sandbox for the fulfillment report. Loaded into the test
-// server with `node --import`, it answers the Orders API calls that
-// lib/paypal.ts makes, so the paid journey runs with no PayPal account and no
-// network. It never reaches PayPal: a request to the live host throws, and any
-// other request to a PayPal host that this file does not model gets HTTP 501.
-//
-// Order IDs choose the capture outcome, so the journey can test refusals:
-//   ...WRONGAMOUNT... -> captured for less than the tier price
-//   ...WRONGTIER...   -> captured under a different tier
-//   ...PENDING...     -> capture not completed
-//   anything else     -> captured in full for the tier it was created for
+// Reject live PayPal requests and stub unmodeled sandbox requests to keep the test offline.
 
 const SANDBOX = "https://api-m.sandbox.paypal.com";
 const LIVE = "https://api-m.paypal.com";

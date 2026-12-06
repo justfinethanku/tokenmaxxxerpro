@@ -8,8 +8,7 @@ const PAYPAL_API_BASE =
     ? "https://api-m.paypal.com"
     : "https://api-m.sandbox.paypal.com";
 
-// Each transport owns its deadline through response-body consumption. Aborting
-// a capture does not prove it failed; callers retain the same recovery key.
+// A capture can commit after an abort, so recover with the original request ID.
 const PAYPAL_REQUEST_TIMEOUT_MS = 15_000;
 
 async function fetchPayPalJson<T>(path: string, init: RequestInit) {

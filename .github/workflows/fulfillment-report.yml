@@ -1,19 +1,4 @@
-# Fulfillment report: does a buyer still get their PDF? A report, not a gate.
-# Nothing in this repo requires this check, so a red run never stops a merge.
-# Making it required would be a new merge gate, and a new gate is Jon's call
-# (Fleet Handbook 6; FLEET-698 piloted this check).
-#
-# Why it exists: on Nov 6 2026 the build passed while production downloads
-# failed with `Cannot find module '@pdf-lib/fontkit'` (PR #10 has the fix).
-# The Vercel checks only build. This check also runs the payment and delivery
-# tests, then starts a standalone build outside the project (only the files a
-# Vercel function would get) with a throwaway signing key and a PayPal
-# stand-in, and walks the free and paid journeys over HTTP. No secrets, no
-# PayPal account, no live payment: the stand-in refuses the live host.
-# scripts/fulfillment-check/README.md says what each step covers.
-#
-# Hosted runner: this repo is public, so GitHub-hosted minutes are free, and a
-# public repo should not run fork code on a self-hosted Fleet runner.
+# Use a hosted runner to keep public fork code off Fleet infrastructure.
 name: Fulfillment report
 
 on:
@@ -33,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 22
           cache: npm

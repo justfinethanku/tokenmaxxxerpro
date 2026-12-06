@@ -516,7 +516,6 @@ export async function generateProtocolPdf(
     gapAfter: 8,
   });
 
-  // Finalize every page once, including the last page, after content pagination.
   for (const [index, pdfPage] of pdf.getPages().entries()) {
     addFooter(pdfPage, index + 1, monoFont);
   }

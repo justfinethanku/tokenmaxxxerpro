@@ -7,8 +7,6 @@ type FontkitEngine = {
   create(buffer: Uint8Array, postscriptName?: string): Font;
 };
 
-// Load the CommonJS build. Its ESM entry only has a default export, which the
-// test compiler and Turbopack do not resolve the same way.
 const nodeRequire = createRequire(join(process.cwd(), "package.json"));
 
 function loadFontkit(): FontkitEngine {

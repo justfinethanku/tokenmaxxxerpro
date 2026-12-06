@@ -85,8 +85,6 @@ export async function logOrderEvent(
 
   const pathname = buildPathname(finalizedRecord);
 
-  // Optional audit storage yields back to fulfillment even during SDK retry
-  // waits or a stalled transport. safelyLogOrderEvent handles the deadline.
   await withNetworkDeadline(5_000, (abortSignal) =>
     put(pathname, JSON.stringify(finalizedRecord, null, 2), {
       access: "private",

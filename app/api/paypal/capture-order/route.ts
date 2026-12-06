@@ -59,8 +59,7 @@ export async function POST(request: Request) {
 
     const normalizedOperator = normalizeOperator(body.operator ?? "");
     await assertPdfTextSupported(`${normalizedOperator}\n${normalizedTask}`);
-    // Derive before payment so unusable signing configuration cannot leave a
-    // captured order without a receipt. Normalized inputs survive HTTP retries.
+    // Check signing before capture so every successful charge can get a receipt.
     const requestId = createCaptureRequestId({
       operator: normalizedOperator,
       orderId: body.orderId,

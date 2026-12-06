@@ -3,8 +3,7 @@ import { test } from 'node:test';
 import { PDFArray, PDFDocument, PDFRawStream, decodePDFRawStream } from 'pdf-lib';
 import createLoader from './load-typescript.mjs';
 
-// Read the saved PDF, rather than mocking drawing calls: duplicate text is also
-// duplicated in PDF readers' text selection and extraction.
+// Inspect the serialized PDF because duplicate draws duplicate text extraction.
 function pageText(page) {
   const contents = page.node.Contents();
   const streams = contents instanceof PDFArray ? contents.asArray() : [contents];

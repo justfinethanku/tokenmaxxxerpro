@@ -25,7 +25,6 @@ import {
 } from "@/lib/products";
 import type { PaidCheckoutSuccess } from "@/components/paypal-checkout";
 
-// EnrollmentModal renders checkout only after a paid enrollment is opened.
 const PayPalCheckout = dynamic(
   () =>
     import("@/components/paypal-checkout").then((mod) => mod.PayPalCheckout),
@@ -333,8 +332,7 @@ function EnrollmentModal({
     const opener = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    // The native modal keeps the background inert, including while checkout
-    // loads or PayPal inserts focusable content inside the dialog.
+    // The native dialog keeps the background inert as PayPal inserts focusable controls.
     dialog.showModal();
     titleRef.current?.focus();
 

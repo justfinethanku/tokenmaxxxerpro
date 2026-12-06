@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-# Fulfillment report: build the standalone server, check the function traces,
-# start the server with a throwaway signing key and the PayPal stand-in, and
-# walk the buyer journey over HTTP. Needs `npm ci` first. No secrets, no
-# PayPal account and no live payment: the stand-in refuses the live host.
-#   bash scripts/fulfillment-check/run.sh            # build, then check
-#   SKIP_BUILD=1 bash scripts/fulfillment-check/run.sh
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 here="$PWD/scripts/fulfillment-check"
@@ -17,10 +11,7 @@ fi
 
 node "$here/trace.mjs" || status=1
 
-# Run the server from a folder outside the project. Inside it, Node would
-# find a package the trace left out by climbing into the project's own
-# node_modules, and the Nov 6 failure would pass. A Vercel function has no
-# parent node_modules either.
+# Run outside the project so Node cannot resolve dependencies missing from the trace.
 outside="$(mktemp -d)"
 server="$outside/app"
 cp -R .next/standalone "$server"

@@ -1,9 +1,4 @@
-// After `next build`: each payment and fulfillment route's function trace
-// must carry the PDF font engine and the vendored fonts, and the engine must
-// load from a folder that holds only the traced files. This is the failure
-// that reached production on Nov 6 2026 (`Cannot find module
-// '@pdf-lib/fontkit'`) while the build passed. Same proof as
-// tests/font-packaging-testing.md, "Local output-tracing proof".
+// Load each route in isolation because a standalone build merges the route traces.
 import assert from "node:assert/strict";
 import { appendFileSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
