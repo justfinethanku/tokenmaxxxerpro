@@ -2,8 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 
-// FLEET-858 / LEJ-730: an older plugin can reuse the previous stylesheet when
-// Turbopack restores its disk cache. 4.3.3 rebuilds when its input CSS changes.
+// Tailwind before 4.3.3 can reuse stale CSS from Turbopack’s disk cache (FLEET-858).
 const floor = [4, 3, 3];
 const atLeastFloor = (version) => {
   if (!/^\d+\.\d+\.\d+$/.test(version)) return false;

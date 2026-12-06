@@ -215,8 +215,7 @@ test('ASCII control still downloads the original protocol PDF', async (t) => {
   const { response, bytes } = await pdfFromDownload(load, token);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Content-Disposition'), 'attachment; filename="tokenmaxxerpro-free-protocol-manual.pdf"');
-  // PDF serialization can change the byte count without changing
-  // delivery. Assert the actual PDF and its decoded content instead.
+  // Check PDF content because its serialized byte count can vary independently.
   assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
   const text = await extractPdfText(bytes);
   assert.ok(text.includes(`Operator: ${ASCII_OPERATOR}`));

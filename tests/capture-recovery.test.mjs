@@ -45,8 +45,7 @@ function setup(t, { loseFirstResponse = false, minimalByDefault = false, logging
   const responseGate = new Promise((resolve) => { releaseFirst = resolve; });
   const captureStarted = new Promise((resolve) => { signalCapture = resolve; });
   t.after(() => releaseFirst());
-  // Model the provider contract: a committed capture is replayed only for its
-  // original request ID. A different ID gets ORDER_ALREADY_CAPTURED.
+  // PayPal only replays a committed capture for its original request ID.
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     const request = new Request(url, init);
     if (request.url === 'https://api-m.sandbox.paypal.com/v1/oauth2/token') {
@@ -159,7 +158,6 @@ for (const [field, value] of [
     assert.equal(provider.captures, 1);
     assert.notEqual(provider.attempts[0].key, provider.attempts[1].key);
     assert.equal(provider.logs.length, 1);
-    // A rejected substitution must not prevent the original intent's recovery.
     assert.equal((await capture(provider.freshLoader())).status, 200);
     assert.equal(provider.captures, 1);
   });

@@ -1,8 +1,3 @@
-// Buyer journey over HTTP against a running server (default
-// http://127.0.0.1:3100). Run it against the standalone build that
-// run.sh starts, with the PayPal stand-in loaded, so no real payment and no
-// network call is made. Prints one line per step and, on GitHub, a table in
-// the job summary. Exits 1 if any step fails.
 import { appendFileSync } from "node:fs";
 
 const base = process.env.FULFILLMENT_BASE_URL ?? "http://127.0.0.1:3100";

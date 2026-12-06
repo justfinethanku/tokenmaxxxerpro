@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint && node scripts/comment-ratchet.mjs",
     "test": "node --test --test-concurrency=2 tests/*.test.mjs"
   },
   "dependencies": {
@@ -19,6 +19,9 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@ast-grep/lang-bash": "0.0.8",
+    "@ast-grep/lang-yaml": "0.0.6",
+    "@ast-grep/napi": "0.51.3",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

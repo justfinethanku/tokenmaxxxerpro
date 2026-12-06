@@ -34,9 +34,7 @@ export function createCaptureRequestId(intent: {
   task: string;
   tierId: TierId;
 }): string {
-  // A retry must recover this exact fulfillment, not allow a completed payment
-  // to issue a different mission. Domain separation keeps this HMAC distinct
-  // from download signatures; no customer text goes into the provider header.
+  // Bind retries to the original fulfillment using a separate HMAC without sending customer text.
   return signValue(JSON.stringify([
     "paypal-capture-v1",
     intent.orderId,

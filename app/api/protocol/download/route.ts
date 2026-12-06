@@ -39,8 +39,7 @@ export async function GET(request: Request) {
     tierId: payload.tierId,
   });
 
-  // Tokens store the mission text. The PDF is rendered on each download, so a
-  // link issued before Unicode fonts were vendored uses this renderer too.
+  // Render on download so already-issued links use the current PDF renderer.
   let pdfBytes: Uint8Array;
   try {
     pdfBytes = await generateProtocolPdf(protocol);

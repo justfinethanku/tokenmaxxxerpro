@@ -210,7 +210,7 @@ test('native fetch aborts a stalled response body from a synthetic loopback prov
       response.end(JSON.stringify({ access_token: 'synthetic-access' }));
     } else {
       response.writeHead(200, { 'Content-Type': 'application/json' });
-      response.write('{"id":'); // Headers arrive, JSON never completes.
+      response.write('{"id":');
     }
   });
   server.listen(0, '127.0.0.1');
@@ -242,8 +242,7 @@ test('a transport that ignores abort cannot keep optional storage on the fulfill
   assert.equal(signal.aborted, true);
   assert.deepEqual(budgets, [15000, 15000, 5000]);
   assert.equal(errors.length, 1);
-  // A transport may settle after the caller has returned. Promise.race must
-  // consume that late rejection rather than create an unhandled rejection.
+  // Consume a late transport rejection after the caller has already returned.
   rejectStorage(new Error('Synthetic late storage failure'));
   await new Promise((resolve) => setImmediate(resolve));
 });

@@ -1,0 +1,78 @@
+{
+  ".github/workflows/fulfillment-report.yml": [
+    1,
+    1
+  ],
+  "app/api/paypal/capture-order/route.ts": [
+    1,
+    1
+  ],
+  "app/api/protocol/download/route.ts": [
+    1,
+    1
+  ],
+  "components/token-maxxer-app.tsx": [
+    2,
+    2
+  ],
+  "lib/network-deadline.ts": [
+    2,
+    2
+  ],
+  "lib/paypal.ts": [
+    2,
+    2
+  ],
+  "lib/pdf-fonts.ts": [
+    1,
+    1
+  ],
+  "lib/pdf.ts": [
+    1,
+    1
+  ],
+  "lib/tokens.ts": [
+    1,
+    1
+  ],
+  "next.config.ts": [
+    2,
+    2
+  ],
+  "scripts/fulfillment-check/paypal-stand-in.mjs": [
+    1,
+    1
+  ],
+  "scripts/fulfillment-check/run.sh": [
+    1,
+    1
+  ],
+  "scripts/fulfillment-check/trace.mjs": [
+    1,
+    1
+  ],
+  "tests/capture-recovery.test.mjs": [
+    1,
+    1
+  ],
+  "tests/pdf-pagination.test.mjs": [
+    1,
+    1
+  ],
+  "tests/protocol-issuance.test.mjs": [
+    1,
+    1
+  ],
+  "tests/provider-deadlines.test.mjs": [
+    2,
+    2
+  ],
+  "tests/stylesheet-build.test.mjs": [
+    1,
+    1
+  ],
+  "tests/unicode-pdf.test.mjs": [
+    1,
+    1
+  ]
+}

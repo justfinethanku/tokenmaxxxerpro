@@ -96,7 +96,6 @@ test('webhook trust uses PayPal verification and rejects FAILURE', async (t) => 
   await assert.rejects(verifyPayPalWebhookSignature({ headers: new Headers(), webhookEvent: {}, webhookId: 'SYNTHETICWEBHOOK' }), /Missing PayPal header/);
 });
 
-// The public route still fulfills a valid paid order after the ID check.
 test('valid paid capture returns a signed entitlement for the purchased tier', async (t) => {
   const { load } = setup(t);
   setEnv(t, 'DOWNLOAD_TOKEN_SECRET', 'local-test-signing-secret');

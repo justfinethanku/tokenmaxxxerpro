@@ -7,7 +7,6 @@ import ts from 'typescript';
 const externalRequire = createRequire(import.meta.url);
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Compile real application modules; isolate their caches and injected dependencies per test.
 export default function createLoader(mocks = {}) {
   const cache = new Map();
   function load(specifier) {

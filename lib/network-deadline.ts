@@ -1,4 +1,3 @@
-// Own the entire network operation, including response parsing and SDK retries.
 // Racing the deadline also lets callers recover if a transport ignores abort.
 export async function withNetworkDeadline<T>(
   timeoutMs: number,
@@ -11,8 +10,7 @@ export async function withNetworkDeadline<T>(
     const deadline = new Promise<never>((_, reject) => {
       timer = setTimeout(() => {
         reject(new Error("Network operation timed out."));
-        // The Blob SDK recognizes AbortError as cancellation, not a retryable
-        // failure. Use the default abort reason rather than TimeoutError.
+        // The Blob SDK treats AbortError as cancellation and can retry TimeoutError.
         controller.abort();
       }, timeoutMs);
     });
